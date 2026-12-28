@@ -1,6 +1,3 @@
-/* De'Madam landing page
-   Urutan: token, dasar, tombol, header, hero, menu, suasana, reservasi, footer, bilah pesanan, detail menu, layar kecil */
-
 :root {
   --orange: #E57928;
   --burnt: #BF5617;
@@ -17,7 +14,6 @@
   --rise: cubic-bezier(.22, .8, .3, 1);
 }
 
-/* Dasar */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 html:has(dialog[open]) { overflow: hidden; }
@@ -46,11 +42,8 @@ h3 { font-size: 28px; line-height: 1.1; }
 
 .icon { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Gelombang di tepi atas bagian, warnanya mengikuti bagian itu.
-   24 px di bawahnya menumpuk ke bagian sendiri supaya tidak ada garis tipis. */
 .wave { position: absolute; z-index: 2; top: -76px; left: 0; display: block; width: 100%; min-width: 1000px; height: 100px; fill: var(--cream); pointer-events: none; }
 
-/* Tombol dan tautan */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 2px solid transparent; border-radius: 999px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color .15s, border-color .15s, color .15s; }
 .btn:active { transform: translateY(1px); }
 .btn-solid { background: var(--ink); color: var(--cream); }
@@ -78,7 +71,7 @@ h3 { font-size: 28px; line-height: 1.1; }
 .logo img { width: 100%; }
 .header-cta { display: flex; justify-content: flex-end; }
 
-/* Hero: makanan berdiri di balik gelombang milik bagian menu */
+/* Hero */
 .hero { position: relative; padding-top: 154px; background: var(--orange); text-align: center; }
 .hero h1 { font-size: clamp(48px, 15vw, 172px); line-height: .89; }
 .hero-text { max-width: 400px; margin: 26px auto 0; padding: 0 24px; font-size: 19px; font-weight: 500; line-height: 1.45; text-wrap: balance; }
@@ -152,7 +145,6 @@ h3 { font-size: 28px; line-height: 1.1; }
 .photo-table img { height: 440px; object-position: 50% 55%; }
 .photo-drinks img { height: 300px; object-position: 50% 62%; }
 .photo figcaption { position: absolute; right: 24px; bottom: 26px; left: 24px; rotate: -2deg; transform-origin: 0 100%; text-wrap: balance; }
-/* Tiap baris punya latar sendiri, jadi bentuknya seperti stiker yang dipotong */
 .quote, .quote-by { -webkit-box-decoration-break: clone; box-decoration-break: clone; background: var(--cream); }
 .quote { padding: .02em .4em .14em; border-radius: .34em; color: var(--red); font: 900 40px/1.34 var(--display); }
 .quote-by { position: relative; top: -2px; margin-left: 16px; padding: 4px 12px 7px; border-radius: 0 0 12px 12px; color: var(--ink); font-size: 15px; font-weight: 600; }
@@ -219,7 +211,6 @@ select.input { appearance: none; -webkit-appearance: none; padding-right: 44px; 
 .copyright { margin-top: 40px; font-size: 15px; }
 body:has(.order-bar:not([hidden])) .footer { padding-bottom: 120px; }
 
-/* Bilah pesanan */
 .order-bar { position: fixed; z-index: 8; bottom: 16px; left: 50%; translate: -50% 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: min(520px, calc(100% - 24px)); padding: 10px 10px 10px 24px; border-radius: 999px; background: var(--green); color: var(--cream); box-shadow: 0 0 0 4px var(--cream); }
 .order-bar p { font-weight: 600; line-height: 1.25; }
 .order-bar b { display: block; font-size: 19px; font-weight: 800; }

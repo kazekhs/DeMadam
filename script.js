@@ -1,10 +1,7 @@
-// De'Madam landing page
-// Menu dibaca dari index.html, jadi ganti nama, harga, atau foto cukup di sana.
-
 const WHATSAPP = '6287788530147';
 const OPEN_HOUR = 10;
 const CLOSE_HOUR = 23;
-const LAST_BOOKING = 22 * 60; // jam datang paling akhir, dalam menit
+const LAST_BOOKING = 22 * 60;
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -15,7 +12,6 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Menu ---------- */
 
-// Lebar foto di popup, dalam persen
 const DETAIL_WIDTH = { iga: 104, tomyum: 94, omurice: 100, nasgor: 108, salad: 104, lumpia: 104, kopi: 56, lychee: 72 };
 
 const menu = $$('.dish').map((el) => ({
@@ -28,7 +24,7 @@ const menu = $$('.dish').map((el) => ({
 }));
 const findDish = (id) => menu.find((dish) => dish.id === id);
 
-const cart = new Map(); // id menu -> jumlah
+const cart = new Map();
 
 function setQty(id, qty, flyFrom) {
   const added = qty > (cart.get(id) || 0);
@@ -47,7 +43,6 @@ function stepper(dish) {
   return box;
 }
 
-// Tombol + dan pengatur jumlah di tiap kartu
 menu.forEach((dish) => {
   dish.add = document.createElement('button');
   dish.add.type = 'button';
@@ -100,7 +95,6 @@ function renderCart() {
   toggleOrderBar();
 }
 
-// Baris yang sudah ada dipertahankan supaya fokus keyboard tidak hilang saat jumlahnya diubah
 function renderOrderList() {
   $$('.order-item', orderList).forEach((row) => { if (!cart.has(row.dataset.id)) row.remove(); });
   cart.forEach((qty, id) => {
@@ -127,7 +121,7 @@ orderList.addEventListener('click', (e) => {
   setQty(id, cart.get(id) + Number(button.dataset.change));
 });
 
-// Bilah bawah disembunyikan selama formulirnya sedang terlihat
+
 function toggleOrderBar() {
   orderBar.hidden = cartCount() === 0 || bookingInView;
 }
@@ -136,7 +130,7 @@ new IntersectionObserver((entries) => {
   toggleOrderBar();
 }, { rootMargin: '-35% 0px' }).observe($('#reservasi'));
 
-// Makanannya terbang ke tombol pesanan, supaya jelas masuk ke mana
+
 function fly(img) {
   if (calm()) return;
   const target = [orderBar, $('#header-book')].map((el) => el.getBoundingClientRect())
@@ -221,7 +215,6 @@ $('#detail-add').addEventListener('click', () => {
 const DAYS = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 const MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
-// Semua hitungan waktu memakai WIB, dari mana pun halamannya dibuka
 const nowWib = () => new Date(Date.now() + 7 * 3600 * 1000);
 const minutesNow = () => nowWib().getUTCHours() * 60 + nowWib().getUTCMinutes();
 const dayFromNow = (i) => { const d = nowWib(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + i)); };
@@ -238,7 +231,6 @@ const noteInput = $('#note');
 const otherDate = $('#other-date');
 let people = 2;
 
-// Tujuh hari ke depan, ditambah pilihan tanggal lain. Lewat jam 22.00, mulai dari besok.
 const firstDay = minutesNow() >= LAST_BOOKING ? 1 : 0;
 const dayOptions = Array.from({ length: 7 }, (_, n) => {
   const i = firstDay + n;
@@ -260,7 +252,6 @@ const chosenDate = () => {
   return value === 'other' ? dateInput.value : value;
 };
 
-// Jam yang sudah lewat hari ini tidak bisa dipilih
 function updateTimes() {
   const today = chosenDate() === isoDate(dayFromNow(0));
   [...timeInput.options].slice(1).forEach((option) => { option.disabled = today && toMinutes(option.value) <= minutesNow(); });
@@ -282,7 +273,6 @@ const checks = [
   [timeInput, () => (timeInput.value ? '' : 'Pilih jam datangnya dulu.')],
 ];
 
-// Setelah pernah gagal terkirim, pesan salahnya hilang begitu isiannya dibetulkan
 form.addEventListener('input', () => checks.forEach(([input, check]) => {
   if (input.getAttribute('aria-invalid') === 'true') setError(input, check());
 }));
@@ -337,7 +327,7 @@ $('#edit').addEventListener('click', () => {
   nameInput.focus({ preventScroll: true });
 });
 
-// Di komputer, kursor langsung masuk ke kolom nama. Di HP tidak, supaya keyboard tidak menutupi formulir.
+
 $$('[data-book]').forEach((link) => link.addEventListener('click', () => {
   if (matchMedia('(hover: hover) and (pointer: fine)').matches && !form.hidden) {
     setTimeout(() => nameInput.focus({ preventScroll: true }), 0);
