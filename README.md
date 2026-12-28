@@ -1,6 +1,6 @@
 # De'Madam
 
-Landing page untuk De'Madam, kafe di Pamulang, Tangerang Selatan. Proyek mandiri, bukan situs resmi kafenya.
+Landing page untuk UMKM De'Madam, kafe di Pamulang, Tangerang Selatan.
 
 ![Tampilan De'Madam di desktop dan HP](img/preview.jpg)
 
