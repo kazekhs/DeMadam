@@ -1,378 +1,332 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <link rel="stylesheet" href="globals.css" />
-    <link rel="stylesheet" href="styleguide.css" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="landing-page">
-      <div id="home" class="landing-page"></div>
-      <div class="div">
-        <div class="overlap">
-          <img class="layer" src="img/layer-1.svg" />
-          <div class="hero-section">
-            <div class="overlap-group">
-              <img class="rectangle" src="img/rectangle.svg" />
-              <img class="img" src="img/rectangle-1.svg" />
-              <div class="bg-and-photo">
-                <img class="element" src="img/9362465-1.png" />
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>De'Madam, kafe di Pamulang</title>
+  <meta name="description" content="Sop iga, omurice, sampai kopi V60 di Pamulang. Lihat menu dan pesan meja lewat WhatsApp. Buka tiap hari, 10.00 sampai 23.00.">
+  <meta property="og:title" content="De'Madam, kafe di Pamulang">
+  <meta property="og:description" content="Better food, better mood. Lihat menu dan pesan meja lewat WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#E57928">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Sansita:wght@900&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Ikon dan bentuk gelombang yang dipakai berulang -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 20 20"><path d="M3 10h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 20 20"><path d="M12.5 3.5L6 10l6.500 6.500"/></symbol>
+    <symbol id="i-next" viewBox="0 0 20 20"><path d="M7.500 3.500L14 10l-6.500 6.500"/></symbol>
+    <symbol id="wave" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 34C48 8 128 4 190 24S306 64 392 46 524 8 612 14 746 60 842 50 980 10 1064 16 1200 60 1290 46 1400 22 1440 28V100H0Z"/></symbol>
+  </svg>
+
+  <div class="page" id="atas">
+
+    <header class="header">
+      <nav class="nav" aria-label="Utama">
+        <a class="text-link" href="#menu">Menu</a>
+        <a class="text-link" href="#suasana">Suasana</a>
+        <a class="text-link" href="#lokasi">Lokasi</a>
+      </nav>
+      <a class="logo" href="#atas"><img src="img/logo-stiker.svg" width="440" height="183" alt="De'Madam"></a>
+      <div class="header-cta">
+        <a class="btn btn-solid" id="header-book" href="#reservasi" data-book>Pesan meja<span class="badge" data-count hidden></span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Better food,<br>better mood</h1>
+        <p class="hero-text">Sop iga, omurice, sampai kopi V60. Semuanya dari dapur kami di Pamulang.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid btn-large" href="#menu">Lihat menu</a>
+          <a class="btn btn-outline btn-large" href="#reservasi" data-book>Pesan meja</a>
+        </div>
+
+        <div class="counter">
+          <button class="food food-omurice" type="button" data-open="omurice"><span class="food-tag">Omurice, Rp35.000</span><span class="food-clip"><img src="img/omurice.webp" width="490" height="385" alt=""></span></button>
+          <button class="food food-tomyum" type="button" data-open="tomyum"><span class="food-tag">Soup Tom Yum, Rp55.000</span><span class="food-clip"><img src="img/soup-tom-yum.webp" width="589" height="513" alt=""></span></button>
+          <button class="food food-iga" type="button" data-open="iga"><span class="food-tag">Sop Iga Sapi, Rp55.000</span><span class="food-clip"><img src="img/sop-iga-sapi.webp" width="593" height="432" alt=""></span></button>
+          <button class="food food-kopi" type="button" data-open="kopi"><span class="food-tag">Japanese Iced Coffee, Rp27.000</span><span class="food-clip"><img src="img/japanese-iced-coffee.webp" width="220" height="295" alt=""></span></button>
+          <button class="food food-lychee" type="button" data-open="lychee"><span class="food-tag">Lychee Yakult, Rp35.000</span><span class="food-clip"><img src="img/lychee-yakult.webp" width="366" height="452" alt=""></span></button>
+          <button class="food food-nasgor" type="button" data-open="nasgor"><span class="food-tag">Squid Tom Yum Fried Rice, Rp35.000</span><span class="food-clip"><img src="img/squid-tom-yum-fried-rice.webp" width="604" height="391" alt=""></span></button>
+        </div>
+      </section>
+
+      <!-- Data menu dibaca script.js dari sini: data-id, data-price, nama, keterangan, dan foto. -->
+      <section class="menu" id="menu">
+        <svg class="wave" aria-hidden="true"><use href="#wave"/></svg>
+        <div class="container">
+          <div class="menu-head">
+            <h2>Lapar atau cuma haus?</h2>
+            <p>Yang kamu pilih di sini ikut terkirim waktu pesan meja, jadi dapur bisa <span class="nowrap">siap-siap</span>.</p>
+          </div>
+
+          <div class="shelves">
+            <div class="shelf shelf-orange">
+              <h3>Berkuah</h3>
+              <div class="shelf-items">
+                <article class="dish" data-id="iga" data-price="55000">
+                  <div class="dish-photo"><img src="img/sop-iga-sapi.webp" width="593" height="432" alt="" style="--w: 100%"></div>
+                  <div class="dish-panel">
+                    <h4><button type="button" data-open="iga">Sop Iga Sapi</button></h4>
+                    <p class="dish-text">Iga sapi dengan kentang dan tomat</p>
+                    <div class="dish-action"><p class="dish-price">Rp55.000</p></div>
+                  </div>
+                </article>
+                <article class="dish" data-id="tomyum" data-price="55000">
+                  <div class="dish-photo"><img src="img/soup-tom-yum.webp" width="589" height="513" alt="" loading="lazy" style="--w: 88%"></div>
+                  <div class="dish-panel">
+                    <h4><button type="button" data-open="tomyum">Soup Tom Yum</button></h4>
+                    <p class="dish-text">Sup khas Thailand yang asam, pedas, dan gurih</p>
+                    <div class="dish-action"><p class="dish-price">Rp55.000</p></div>
+                  </div>
+                </article>
               </div>
-              <div class="text">
-                <div class="overlap-group-2">
-                  <div class="text-wrapper">De’Madam</div>
-                  <div class="better-food-better">
-                    better food,<br />better mood.
+            </div>
+
+            <div class="shelf shelf-yellow">
+              <h3>Nasi</h3>
+              <div class="shelf-items">
+                <article class="dish" data-id="omurice" data-price="35000">
+                  <div class="dish-photo"><img src="img/omurice.webp" width="490" height="385" alt="" style="--w: 90%"></div>
+                  <div class="dish-panel">
+                    <h4><button type="button" data-open="omurice">Omurice</button></h4>
+                    <p class="dish-text">Nasi goreng cita rasa Jepang isi smoked beef</p>
+                    <div class="dish-action"><p class="dish-price">Rp35.000</p></div>
                   </div>
-                </div>
-                <p class="discover-a-world-of">
-                  discover a world of flavor that uplifts <br />your day and
-                  nourishes your body.
-                </p>
+                </article>
+                <article class="dish" data-id="nasgor" data-price="35000">
+                  <div class="dish-photo"><img src="img/squid-tom-yum-fried-rice.webp" width="604" height="391" alt="" loading="lazy" style="--w: 92%"></div>
+                  <div class="dish-panel">
+                    <h4><button type="button" data-open="nasgor">Squid Tom Yum Fried Rice</button></h4>
+                    <p class="dish-text">Nasi goreng cita rasa Thailand yang gurih</p>
+                    <div class="dish-action"><p class="dish-price">Rp35.000</p></div>
+                  </div>
+                </article>
               </div>
-              <div class="searchbar">
-                <div class="overlap-2">
-                  <div class="rectangle-2"></div>
-                  <div class="search-tab">
-                    <div class="location">LOCATION</div>
-                    <div class="working-hours">WORKING HOURS</div>
-                    <div class="book-a-table">BOOK A TABLE</div>
+            </div>
+
+            <div class="shelf shelf-green">
+              <h3>Ringan</h3>
+              <div class="shelf-items">
+                <article class="dish" data-id="salad" data-price="42000">
+                  <div class="dish-photo"><img src="img/vegetable-salad.webp" width="452" height="279" alt="" loading="lazy" style="--w: 100%"></div>
+                  <div class="dish-panel">
+                    <h4><button type="button" data-open="salad">Vegetable Salad</button></h4>
+                    <p class="dish-text">Salad sayur dengan potongan dada ayam fillet</p>
+                    <div class="dish-action"><p class="dish-price">Rp42.000</p></div>
                   </div>
-                </div>
-                <div class="overlap-3">
-                  <div class="search-button">
-                    <img class="vector" src="img/vector.svg" />
+                </article>
+                <article class="dish" data-id="lumpia" data-price="25000">
+                  <div class="dish-photo"><img src="img/spring-roll.webp" width="506" height="291" alt="" loading="lazy" style="--w: 100%"></div>
+                  <div class="dish-panel">
+                    <h4><button type="button" data-open="lumpia">Spring Roll with Thai Sauce</button></h4>
+                    <p class="dish-text">Lumpia isi sayuran dan saus Thai</p>
+                    <div class="dish-action"><p class="dish-price">Rp25.000</p></div>
                   </div>
-                  <div class="search-types">
-                    <div class="overlap-4">
-                      <p class="text-wrapper-2">Blok SH 2 No. 20</p>
-                      <div class="text-wrapper-3">Ruko Pamulang Permai 1</div>
-                    </div>
-                    <div class="overlap-group-3">
-                      <div class="text-wrapper-2">Monday - Sunday</div>
-                      <p class="text-wrapper-3">10.00 a.m - 11.00 p.m.</p>
-                    </div>
-                    <div class="overlap-5">
-                      <div class="text-wrapper-2">+ 6287788530147</div>
-                      <div class="text-wrapper-3">for reservation only</div>
-                    </div>
-                    <img class="line" src="img/line-3.svg" />
-                    <img class="line-2" src="img/line-3.svg" />
-                    <img class="group" src="img/group-3.png" />
-                    <img class="group-2" src="img/group-4.png" />
+                </article>
+              </div>
+            </div>
+
+            <div class="shelf shelf-brown">
+              <h3>Minuman</h3>
+              <div class="shelf-items">
+                <article class="dish" data-id="kopi" data-price="27000">
+                  <div class="dish-photo"><img src="img/japanese-iced-coffee.webp" width="220" height="295" alt="" loading="lazy" style="--w: 55%"></div>
+                  <div class="dish-panel">
+                    <h4><button type="button" data-open="kopi">Japanese Iced Coffee</button></h4>
+                    <p class="dish-text">Kopi hitam proses V60 dengan es batu</p>
+                    <div class="dish-action"><p class="dish-price">Rp27.000</p></div>
                   </div>
-                </div>
+                </article>
+                <article class="dish" data-id="lychee" data-price="35000">
+                  <div class="dish-photo"><img src="img/lychee-yakult.webp" width="366" height="452" alt="" loading="lazy" style="--w: 66%"></div>
+                  <div class="dish-panel">
+                    <h4><button type="button" data-open="lychee">Lychee Yakult</button></h4>
+                    <p class="dish-text">Minuman leci dengan tambahan yakult</p>
+                    <div class="dish-action"><p class="dish-price">Rp35.000</p></div>
+                  </div>
+                </article>
               </div>
             </div>
           </div>
-          <div class="menu">
-            <div id="menu" class="menu-section"></div>
-            <img class="sushi-roll" src="img/sushi-roll.png" />
-            <img class="grilled-salmon" src="img/grilled-salmon.png" />
-            <img class="tom-yum-fried-rice" src="img/tom-yum-fried-rice.png" />
-            <img class="omurice" src="img/omurice.png" />
-            <img class="bulgogi-rice" src="img/bulgogi-rice.png" />
-            <img class="soup-tom-yum" src="img/soup-tom-yum.png" />
-            <img class="sop-iga-sapi" src="img/sop-iga-sapi.png" />
-            <img class="spring-rolls" src="img/spring-rolls.png" />
-            <div class="text-wrapper-4">Explore Our Menu</div>
-            <div class="text-wrapper-5">Our menu</div>
+
+          <div class="delivery">
+            <p>Lagi malas keluar rumah?</p>
+            <a class="btn btn-outline" href="https://gofood.link/a/bngiudk" target="_blank" rel="noopener">Pesan antar di GoFood</a>
           </div>
-          <div class="testimonial">
-            <div id="testimonial" class="testimonial-section"></div>
-            <div class="overlap-group-wrapper">
-              <div class="overlap-group-4">
-                <img class="unsplash" src="img/unsplash-yhswy6uqvk.png" />
-                <img
-                  class="unsplash-kfacpdgg"
-                  src="img/unsplash-k63facpd8gg.png"
-                />
-                <img
-                  class="unsplash-mgfpfwszfgm"
-                  src="img/unsplash-mgfpfwszfgm.png"
-                />
+        </div>
+      </section>
+
+      <section class="place on-dark" id="suasana">
+        <div class="container place-grid">
+          <div class="place-main">
+            <div>
+              <h2>Ngobrolnya bisa sampai jam 11</h2>
+              <p class="place-text">Kami buka sampai pukul 23.00, tiap hari. Kopinya diseduh di bar bawah, dekat tangga yang penuh tanaman.</p>
+            </div>
+            <figure class="photo photo-bar">
+              <img src="img/suasana-bar.jpg" width="690" height="366" loading="lazy" alt="Bar kopi De'Madam dengan papan menu dan tangga berhias tanaman rambat">
+              <figcaption><span class="quote">“Cafe ter nyaman sepamulang”</span><br><span class="quote-by">D*** A****** di GoFood</span></figcaption>
+            </figure>
+          </div>
+          <div class="place-side">
+            <figure class="photo photo-table">
+              <img src="img/suasana-meja.jpg" width="547" height="522" loading="lazy" alt="Sop iga, sop tom yum, nasi, dan kerupuk di satu meja">
+              <figcaption><span class="quote">“Rasa bintang 5 harga ngikut kantong”</span><br><span class="quote-by">V**** G****** di GoFood</span></figcaption>
+            </figure>
+            <figure class="photo photo-drinks">
+              <img src="img/suasana-minuman.jpg" width="547" height="522" loading="lazy" alt="Tiga gelas soda buah dengan selasih">
+              <figcaption><span class="quote">“Enakk.. mantabz&nbsp;!”</span><br><span class="quote-by">A******* R******* di GoFood</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="booking" id="reservasi">
+        <svg class="wave" aria-hidden="true"><use href="#wave"/></svg>
+        <div class="container booking-grid">
+          <div class="booking-intro">
+            <h2>Kapan mau ke sini?</h2>
+            <p>Isi datanya, kirim lewat WhatsApp, lalu tunggu balasan kami. Mejamu tercatat setelah kami balas.</p>
+          </div>
+
+          <div class="booking-card">
+            <form id="booking-form" novalidate>
+              <div class="field">
+                <label for="name">Atas nama</label>
+                <input class="input" id="name" type="text" autocomplete="name" aria-describedby="name-error">
+                <p class="error" id="name-error" role="alert"></p>
+              </div>
+
+              <fieldset class="field">
+                <legend>Hari</legend>
+                <div class="days" id="days"></div>
+                <div class="other-date" id="other-date" hidden>
+                  <label for="date">Tanggal lain</label>
+                  <input class="input" id="date" type="date" aria-describedby="date-error">
+                </div>
+                <p class="error" id="date-error" role="alert"></p>
+              </fieldset>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="time">Jam datang</label>
+                  <select class="input" id="time" aria-describedby="time-error"><option value="">Pilih jam</option></select>
+                  <p class="error" id="time-error" role="alert"></p>
+                </div>
+                <div class="field">
+                  <p class="field-label" id="people-label">Berapa orang</p>
+                  <div class="people" role="group" aria-labelledby="people-label">
+                    <button type="button" data-people="-1" aria-label="Kurangi satu orang"><svg class="icon"><use href="#i-minus"/></svg></button>
+                    <output id="people">2</output>
+                    <button type="button" data-people="1" aria-label="Tambah satu orang"><svg class="icon"><use href="#i-plus"/></svg></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field">
+                <p class="field-label">Pesanan</p>
+                <p id="order-empty">Belum ada. Boleh pesan nanti di tempat, atau <a class="inline-link" href="#menu">pilih dari menu</a>.</p>
+                <div id="order" hidden>
+                  <ul class="order-list" id="order-list"></ul>
+                  <p class="order-total"><span>Perkiraan total</span><span data-total></span></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="note">Catatan, kalau ada</label>
+                <textarea class="input" id="note" rows="2" placeholder="Misalnya kursi bayi atau acara ulang tahun"></textarea>
+              </div>
+
+              <button class="btn btn-send btn-wide" type="submit">Kirim lewat WhatsApp</button>
+            </form>
+
+            <div id="booking-done" tabindex="-1" hidden>
+              <h3>Tinggal pencet kirim di WhatsApp</h3>
+              <p class="done-text">Pesannya sudah kami tuliskan. Setelah kami balas, mejamu tercatat.</p>
+              <p class="summary" id="summary"></p>
+              <div class="done-actions">
+                <a class="btn btn-send" id="open-again" href="#reservasi" target="_blank" rel="noopener">Buka WhatsApp lagi</a>
+                <button class="btn btn-outline" id="edit" type="button">Ubah data</button>
               </div>
             </div>
-            <div class="group-3">
-              <p class="what-our-customers">
-                What Our Customers<br />Say About Us
-              </p>
-              <div class="text-wrapper-6">What they say</div>
+          </div>
+
+          <div class="visit" id="lokasi">
+            <div>
+              <h3>Buka tiap hari, 10.00 sampai 23.00</h3>
+              <p class="visit-status" id="status"></p>
             </div>
-            <div class="dot-slide">
-              <div class="ellipse"></div>
-              <div class="ellipse-2"></div>
-              <div class="ellipse-3"></div>
-            </div>
-            <div class="frame">
-              <div class="card-testi">
-                <div class="overlap-group-5">
-                  <p class="text-wrapper-7">Rice bulgoginya worth to buy!</p>
-                  <div class="text-wrapper-8">review from go-food</div>
-                  <img class="vector-stroke" src="img/vector-stroke.svg" />
-                  <div class="user">
-                    <div class="group-4">
-                      <div class="text-wrapper-9">F**** T*******</div>
-                      <img
-                        class="ant-design-star"
-                        src="img/ant-design-star-filled-3.svg"
-                      />
-                      <img
-                        class="ant-design-star-2"
-                        src="img/ant-design-star-filled-3.svg"
-                      />
-                      <img
-                        class="ant-design-star-3"
-                        src="img/ant-design-star-filled-3.svg"
-                      />
-                      <img
-                        class="ant-design-star-4"
-                        src="img/ant-design-star-filled-8.svg"
-                      />
-                      <img
-                        class="ant-design-star-5"
-                        src="img/ant-design-star-filled-8.svg"
-                      />
-                    </div>
-                    <img class="profile-avatar" src="img/profile-avatar.svg" />
-                  </div>
-                </div>
-              </div>
-              <div class="overlap-wrapper">
-                <div class="overlap-group-5">
-                  <div class="text-wrapper-7">Enakk.. mantabz !</div>
-                  <div class="text-wrapper-8">review from go-food</div>
-                  <img class="vector-stroke" src="img/vector-stroke-3.png" />
-                  <div class="user-2">
-                    <div class="group-5">
-                      <div class="text-wrapper-10">A******* R*******</div>
-                      <img
-                        class="ant-design-star"
-                        src="img/ant-design-star-filled-8.svg"
-                      />
-                      <img
-                        class="ant-design-star-2"
-                        src="img/ant-design-star-filled-8.svg"
-                      />
-                      <img
-                        class="ant-design-star-3"
-                        src="img/ant-design-star-filled-8.svg"
-                      />
-                      <img
-                        class="ant-design-star-4"
-                        src="img/ant-design-star-filled-20.png"
-                      />
-                      <img
-                        class="ant-design-star-5"
-                        src="img/ant-design-star-filled-20.png"
-                      />
-                    </div>
-                    <img
-                      class="profile-avatar"
-                      src="img/profile-avatar-1.svg"
-                    />
-                  </div>
-                </div>
-              </div>
-              <div class="div-wrapper">
-                <div class="overlap-group-5">
-                  <p class="text-wrapper-7">
-                    Rasa bintang 5 harga ngikut kantong
-                  </p>
-                  <div class="text-wrapper-8">review from go-food</div>
-                  <img class="vector-stroke" src="img/vector-stroke-3.png" />
-                  <div class="user">
-                    <div class="group-4">
-                      <div class="text-wrapper-9">V**** G******</div>
-                      <img
-                        class="ant-design-star"
-                        src="img/ant-design-star-filled-20.png"
-                      />
-                      <img
-                        class="ant-design-star-2"
-                        src="img/ant-design-star-filled-20.png"
-                      />
-                      <img
-                        class="ant-design-star-3"
-                        src="img/ant-design-star-filled-20.png"
-                      />
-                      <img
-                        class="ant-design-star-4"
-                        src="img/ant-design-star-filled-20.png"
-                      />
-                      <img
-                        class="ant-design-star-5"
-                        src="img/ant-design-star-filled-20.png"
-                      />
-                    </div>
-                    <img
-                      class="profile-avatar"
-                      src="img/profile-avatar-3.png"
-                    />
-                  </div>
-                </div>
-              </div>
-              <div class="card-testi-2">
-                <div class="overlap-group-5">
-                  <div class="text-wrapper-7">Cafe ter nyaman sepamulang</div>
-                  <div class="text-wrapper-8">review from go-food</div>
-                  <img class="vector-stroke" src="img/vector-stroke-3.png" />
-                  <div class="user">
-                    <div class="group-4">
-                      <div class="text-wrapper-9">D*** A******</div>
-                      <img
-                        class="ant-design-star"
-                        src="img/ant-design-star-filled-20.png"
-                      />
-                      <img
-                        class="ant-design-star-2"
-                        src="img/ant-design-star-filled-20.png"
-                      />
-                      <img
-                        class="ant-design-star-3"
-                        src="img/ant-design-star-filled-20.png"
-                      />
-                      <img
-                        class="ant-design-star-4"
-                        src="img/ant-design-star-filled-20.png"
-                      />
-                      <img
-                        class="ant-design-star-5"
-                        src="img/ant-design-star-filled-20.png"
-                      />
-                    </div>
-                    <img
-                      class="profile-avatar"
-                      src="img/profile-avatar-3.png"
-                    />
-                  </div>
-                </div>
-              </div>
+            <div>
+              <h3>Ruko Pamulang Permai 1</h3>
+              <address>Blok SH 2 No. 20, Pamulang Barat, Kec. Pamulang, Kota Tangerang Selatan, Banten 15417</address>
+              <a class="btn btn-outline" href="https://maps.app.goo.gl/itvgXEDbfrY7Vhfx7" target="_blank" rel="noopener">Buka di Google Maps</a>
             </div>
           </div>
         </div>
-        <div class="reserve">
-          <div id="reserve" class="reserve-section"></div>
-          <div class="overlap-6">
-            <div class="rectangle-wrapper"><div class="rectangle-3"></div></div>
-            <p class="book-your-table-for">
-              Book Your Table For Special<br />Occasion
-            </p>
-            <p class="you-can-book-a-table">
-              You can book a table online easily in just a minute. Whether
-              it&#39;s a special occasion<br />or a casual meal, reserve your
-              table at our restaurant for an unforgettable experience.
-            </p>
-            <a
-              href="https://api.whatsapp.com/send/?phone=6287788530147"
-              target="_blank"
-              rel="noopener noreferrer"
-              ><div class="group-6">
-                <div class="overlap-group-6">
-                  <div class="text-wrapper-11">Make A Reservation</div>
-                </div>
-              </div></a
-            >
-            <img class="graphic-elements" src="img/graphic-elements.svg" />
-            <img class="BACKGROUND" src="img/background.svg" />
-          </div>
+      </section>
+    </main>
+
+    <footer class="footer on-dark">
+      <svg class="wave" aria-hidden="true"><use href="#wave"/></svg>
+      <div class="container">
+        <div class="footer-row">
+          <img class="footer-logo" src="img/logo-polos.svg" width="410" height="153" alt="De'Madam">
+          <nav class="social" aria-label="Media sosial dan kontak">
+            <a class="text-link" href="https://www.instagram.com/demadamcafe" target="_blank" rel="noopener">Instagram</a>
+            <a class="text-link" href="https://www.tiktok.com/@demadamcaffesh21" target="_blank" rel="noopener">TikTok</a>
+            <a class="text-link" href="https://m.facebook.com/100051090263435/" target="_blank" rel="noopener">Facebook</a>
+            <a class="text-link" href="https://wa.me/6287788530147?text=Halo%20De%27Madam%2C%20saya%20mau%20tanya%20soal%20reservasi." target="_blank" rel="noopener">WhatsApp</a>
+            <a class="text-link" href="https://gofood.link/a/bngiudk" target="_blank" rel="noopener">GoFood</a>
+          </nav>
         </div>
-        <footer class="footer">
-          <div class="overlap-7">
-            <img class="rectangle-4" src="img/rectangle-3.svg" />
-            <div class="rectangle-5"></div>
-            <a href="" target="_blank" rel="noopener noreferrer"
-              ><div class="contact-us">
-                <div class="text-wrapper-12">Contact us</div>
-                <img class="address-stroke" src="img/address-stroke.svg" />
-                <a
-                  href="https://maps.app.goo.gl/itvgXEDbfrY7Vhfx7"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><p class="ruko-pamulang-permai">
-                    Ruko Pamulang Permai 1 <br />Blok SH 2 No 20, Pamulang Bar,
-                    <br />Kec. Pamulang, Kota Tangerang<br />Selatan, Banten
-                    15417
-                  </p></a
-                >
-                <img class="whatsapp-stroke" src="img/whatsapp-stroke.svg" />
-                <a
-                  href="https://api.whatsapp.com/send/?phone=6287788530147"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><div class="text-wrapper-13">
-                    087788530147 (reservation only)
-                  </div></a
-                >
-              </div></a
-            >
-            <div class="working-hours-2">
-              <div class="text-wrapper-12">Working Hours</div>
-              <img class="vector-stroke-2" src="img/vector-stroke-4.svg" />
-              <p class="monday-sunday">
-                Monday - Sunday <br />10.00 a.m. - 11.00 p.m.
-              </p>
-            </div>
-            <div class="find-us-on">
-              <div class="text-wrapper-12">Find us on</div>
-              <div class="social-media">
-                <a
-                  href="https://www.instagram.com/demadamcafe"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><img class="instagram" src="img/instagram.png"
-                /></a>
-                <a
-                  href="https://gofood.link/a/bngiudk"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><img class="gofood" src="img/gofood.png"
-                /></a>
-                <a
-                  href="https://www.tiktok.com/@demadamcaffesh21"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  ><img class="tiktok" src="img/tiktok.png"
-                /></a>
-              </div>
-            </div>
-            <a
-              href="https://m.facebook.com/100051090263435/"
-              target="_blank"
-              rel="noopener noreferrer"
-              ><img class="facebook" src="img/facebook.png"
-            /></a>
-            <img class="logo" src="img/logo.png" />
-            <p class="p">© 2024 KAIZEN. ALL RIGHT RESERVED</p>
-          </div>
-        </footer>
-        <header class="header">
-          <div class="logo-2">
-            <div class="overlap-group-7">
-              <img
-                class="avatar-kaizen-circle"
-                src="img/avatar-kaizen-circle-1.png"
-              />
-              <img class="kaizen" src="img/kaizen-1.png" />
-            </div>
-          </div>
-          <div class="navbar">
-            <a href="#home" class="home">
-              <div class="home-2">HOME</div>
-            </a>
-            <a href="#menu" class="menu-wrapper">
-              <div class="text-wrapper-15">MENU</div>
-            </a>
-            <a href="#testimonial" class="testi">
-              <div class="text-wrapper-14">TESTIMONIALS</div>
-            </a>
-            <a href="#reserve" class="reserve-2">
-              <div class="text-wrapper-15">RESERVATION</div>
-            </a>
-          </div>
-        </header>
+        <p class="copyright">© 2024 Kaizen. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Muncul setelah ada menu yang dipilih -->
+  <div class="order-bar on-dark" id="order-bar" hidden>
+    <p aria-live="polite"><span data-count-text></span><b data-total></b></p>
+    <a class="btn btn-yellow" href="#reservasi" data-book>Pesan meja</a>
+  </div>
+
+  <dialog class="detail" id="detail" aria-labelledby="detail-name">
+    <div class="detail-photo">
+      <img id="detail-img" alt="">
+      <div class="detail-nav">
+        <button class="round round-light" type="button" data-step="-1" aria-label="Menu sebelumnya"><svg class="icon"><use href="#i-prev"/></svg></button>
+        <button class="round round-light" type="button" data-step="1" aria-label="Menu berikutnya"><svg class="icon"><use href="#i-next"/></svg></button>
       </div>
     </div>
-  </body>
+    <div class="detail-body">
+      <h2 id="detail-name" aria-live="polite"></h2>
+      <p class="detail-text" id="detail-text"></p>
+      <div class="detail-buy">
+        <div class="detail-row">
+          <p class="detail-price" id="detail-price"></p>
+          <div class="qty" role="group" aria-label="Jumlah porsi">
+            <button type="button" data-qty="-1" aria-label="Kurangi"><svg class="icon"><use href="#i-minus"/></svg></button>
+            <output id="detail-qty">1</output>
+            <button type="button" data-qty="1" aria-label="Tambah"><svg class="icon"><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+        <button class="btn btn-send btn-wide detail-add" id="detail-add" type="button"><span>Tambah ke pesanan</span><span id="detail-total"></span></button>
+        <p class="detail-delivery"><a class="inline-link" href="https://gofood.link/a/bngiudk" target="_blank" rel="noopener">Pesan antar di GoFood</a></p>
+      </div>
+    </div>
+    <button class="round round-dark detail-close" type="button" data-close aria-label="Tutup"><svg class="icon"><use href="#i-close"/></svg></button>
+  </dialog>
+
+</body>
 </html>
