@@ -1,6 +1,6 @@
 # De'Madam
 
-Landing page untuk UMKM De'Madam, kafe di Pamulang, Tangerang Selatan.
+Landing page untuk tugas mata kuliah UI/UX De'Madam, kafe di Pamulang, Tangerang Selatan.
 
 ![Tampilan De'Madam di desktop dan HP](img/preview.jpg)
 
