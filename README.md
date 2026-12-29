@@ -4,7 +4,7 @@ Landing page untuk tugas mata kuliah UI/UX De'Madam, kafe di Pamulang, Tangerang
 
 ![Tampilan De'Madam di desktop dan HP](img/preview.jpg)
 
-**Lihat langsung:** https://kazekhs.github.io/demadam/
+**Lihat langsung:** https://kazekhs.github.io/DeMadam/
 
 ## Fitur
 
